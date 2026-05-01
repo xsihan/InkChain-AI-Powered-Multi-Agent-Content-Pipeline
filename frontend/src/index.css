@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0f;
+  --blue: #00d4ff;
+  --green: #39ff14;
+  --orange: #ff6b35;
+  --red: #ff2d55;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: #e0e0e0;
+  font-family: 'JetBrains Mono', monospace;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 2px;
+}
+
+/* Typing cursor */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Scan line */
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+
+/* Ripple */
+@keyframes ripple {
+  0% { transform: scale(0.8); opacity: 0.8; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Slide down dot */
+@keyframes slideDown {
+  0% { top: 0; opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+
+/* Pulse */
+@keyframes pulse-border {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Status dot pulse */
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 4px 2px var(--blue); opacity: 1; }
+  50% { box-shadow: 0 0 12px 4px var(--blue); opacity: 0.6; }
+}
+
+/* Token flip */
+@keyframes flipIn {
+  0% { transform: perspective(400px) rotateX(-90deg); opacity: 0; }
+  100% { transform: perspective(400px) rotateX(0deg); opacity: 1; }
+}
+
+/* Score gauge */
+@keyframes scoreIn {
+  from { stroke-dashoffset: var(--dash-total); }
+  to { stroke-dashoffset: var(--dash-offset); }
+}
+
+/* Button ripple */
+@keyframes btn-ripple {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(4); opacity: 0; }
+}
+
+.scan-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.6), transparent);
+  animation: scan 1.5s linear infinite;
+  pointer-events: none;
+}
+
+.ripple-effect {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: ripple 0.6s ease-out forwards;
+  border: 2px solid var(--green);
+  pointer-events: none;
+}
+
+.pulse-border {
+  animation: pulse-border 1s ease-in-out infinite;
+}
+
+.dot-running {
+  animation: dot-pulse 0.8s ease-in-out infinite;
+}
+
+.token-flip {
+  display: inline-block;
+  animation: flipIn 0.3s ease-out forwards;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  border-radius: 8px;
+}
